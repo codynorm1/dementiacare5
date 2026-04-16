@@ -25,17 +25,24 @@ const Index = () => {
 
   const anyUrgent = urgentChecks.some(Boolean);
 
+  const [pending, setPending] = useState(false);
+
   const handleDecode = () => {
+    setPending(true);
+    setResult(null);
     const r =
       selected != null
         ? decodeFromBehavior(selected)
         : text.trim().length > 0
         ? decodeFromText(text)
         : decodeFromBehavior("general" as BehaviorKey);
-    setResult(r);
-    requestAnimationFrame(() => {
-      resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    window.setTimeout(() => {
+      setResult(r);
+      setPending(false);
+      requestAnimationFrame(() => {
+        resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }, 350);
   };
 
   return (
