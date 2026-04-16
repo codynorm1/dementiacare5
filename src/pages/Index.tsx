@@ -47,28 +47,28 @@ const Index = () => {
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="mx-auto w-full max-w-2xl px-5 py-12 sm:py-20">
+      <div className="mx-auto w-full max-w-2xl px-5 py-14 sm:py-24">
         {/* Header */}
-        <header className="mb-10 text-center sm:mb-14">
-          <h1 className="font-display text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+        <header className="mb-12 text-center sm:mb-16">
+          <h1 className="font-display text-3xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-5xl">
             What's happening right now?
           </h1>
         </header>
 
         {/* Input */}
-        <section className="mb-10">
+        <section className="mb-10 sm:mb-12">
           <Textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Example: She keeps asking where her purse is and getting upset…"
-            className="min-h-[120px] resize-none rounded-3xl border-border/70 bg-card p-5 text-base shadow-card placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="min-h-[128px] resize-none rounded-3xl border-border/60 bg-card p-6 text-base shadow-card placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40"
             aria-label="Describe the behavior"
           />
         </section>
 
         {/* Quick behavior buttons */}
-        <section className="mb-12">
-          <div className="flex flex-wrap gap-3">
+        <section className="mb-12 sm:mb-14">
+          <div className="flex flex-wrap gap-3 sm:gap-3.5">
             {BEHAVIORS.map((b) => {
               const active = selected === b.key;
               return (
@@ -77,11 +77,11 @@ const Index = () => {
                   type="button"
                   onClick={() => setSelected(active ? null : b.key)}
                   className={cn(
-                    "min-h-[48px] rounded-full border px-5 py-2.5 text-sm font-semibold transition-all duration-200",
-                    "active:scale-[0.97]",
+                    "min-h-[52px] rounded-full border px-6 py-3 text-sm font-semibold transition-all duration-200 sm:text-[15px]",
+                    "active:scale-[0.97] hover:-translate-y-0.5",
                     active
                       ? "border-primary bg-primary text-primary-foreground shadow-soft"
-                      : "border-border bg-card text-foreground hover:border-primary/40 hover:bg-accent/50"
+                      : "border-border bg-card text-foreground hover:border-primary/40 hover:bg-accent/60 hover:shadow-card"
                   )}
                   aria-pressed={active}
                 >
@@ -93,20 +93,20 @@ const Index = () => {
         </section>
 
         {/* Safety check — collapsible, secondary */}
-        <section className="mb-10">
+        <section className="mb-12">
           <button
             type="button"
             onClick={() => setSafetyOpen((v) => !v)}
-            className="flex w-full items-center justify-between rounded-2xl border border-border/60 bg-card/60 px-4 py-3 text-left text-sm text-muted-foreground transition-colors hover:bg-card"
+            className="flex w-full items-center justify-between rounded-2xl border border-border/50 bg-card/50 px-5 py-3.5 text-left text-sm text-muted-foreground transition-colors hover:bg-card"
             aria-expanded={safetyOpen}
           >
-            <span className="flex items-center gap-2">
+            <span className="flex items-center gap-2.5">
               <AlertTriangle className="h-4 w-4 text-warning" aria-hidden />
               Safety check (optional)
             </span>
             <ChevronDown
               className={cn(
-                "h-4 w-4 transition-transform",
+                "h-4 w-4 transition-transform duration-200",
                 safetyOpen && "rotate-180"
               )}
               aria-hidden
@@ -114,8 +114,8 @@ const Index = () => {
           </button>
 
           {safetyOpen && (
-            <div className="mt-3 rounded-2xl border border-warning/30 bg-warning-soft p-4">
-              <ul className="space-y-2">
+            <div className="mt-3 animate-fade-in rounded-2xl border border-warning/25 bg-warning-soft p-5">
+              <ul className="space-y-1.5">
                 {URGENT_QUESTIONS.map((q, i) => (
                   <li key={q}>
                     <label className="flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-card/60">
@@ -147,24 +147,39 @@ const Index = () => {
         </section>
 
         {/* Decode button */}
-        <section className="mb-12">
+        <section className="mb-14">
           <Button
             onClick={handleDecode}
-            className="h-16 w-full rounded-2xl bg-primary text-lg font-semibold text-primary-foreground shadow-soft transition-transform hover:bg-primary/90 active:scale-[0.99]"
+            disabled={pending}
+            className="h-[68px] w-full rounded-2xl bg-primary text-lg font-semibold text-primary-foreground shadow-soft transition-all hover:bg-primary/90 hover:shadow-soft active:scale-[0.99] disabled:opacity-90"
           >
-            <Sparkles className="mr-2 h-5 w-5" aria-hidden />
-            Get Help Now
+            {pending ? (
+              <span className="inline-flex items-center gap-2">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-primary-foreground/80" />
+                <span className="h-2 w-2 animate-pulse rounded-full bg-primary-foreground/80 [animation-delay:150ms]" />
+                <span className="h-2 w-2 animate-pulse rounded-full bg-primary-foreground/80 [animation-delay:300ms]" />
+              </span>
+            ) : (
+              <>
+                <Sparkles className="mr-2 h-5 w-5" aria-hidden />
+                Get Help Now
+              </>
+            )}
           </Button>
         </section>
 
         {/* Result */}
         {result && (
-          <section ref={resultRef} className="space-y-4 scroll-mt-6">
-            <h2 className="px-1 font-display text-xl font-semibold text-foreground">
+          <section
+            ref={resultRef}
+            key={result.label}
+            className="animate-fade-in space-y-5 scroll-mt-6"
+          >
+            <h2 className="px-1 font-display text-2xl font-semibold tracking-tight text-foreground">
               {result.label}
             </h2>
 
-            <ResultCard tone="why" title="Why it may be happening" items={result.why} />
+            <ResultCard tone="why" title="Why this may be happening" items={result.why} />
             <ResultCard tone="dont" title="What NOT to do" items={result.dont} />
             <ResultCard tone="say" title="What to say" items={result.say} />
             <ResultCard tone="try" title="What to try next" items={result.tryNext} />
@@ -204,14 +219,14 @@ function ResultCard({
   return (
     <article
       className={cn(
-        "rounded-3xl border p-5 shadow-card sm:p-6",
+        "rounded-3xl border p-6 shadow-card sm:p-7",
         toneStyles[tone]
       )}
     >
-      <h3 className={cn("mb-3 font-display text-base font-semibold sm:text-lg", toneLabel[tone])}>
+      <h3 className={cn("mb-4 font-display text-lg font-semibold sm:text-xl", toneLabel[tone])}>
         {title}
       </h3>
-      <ul className="space-y-2.5">
+      <ul className="space-y-3">
         {items.map((item, i) => (
           <li key={i} className="flex gap-3 text-[15px] leading-relaxed text-foreground sm:text-base">
             <span
