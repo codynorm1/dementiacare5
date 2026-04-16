@@ -244,7 +244,7 @@ const KEYWORDS: { key: BehaviorKey; words: string[] }[] = [
   { key: "accusing", words: ["steal", "stole", "took my", "hid my", "accus", "blame"] },
   { key: "wandering", words: ["leave", "wander", "go home", "front door", "escape", "walk out", "lost"] },
   { key: "bathing", words: ["bath", "shower", "wash", "hygiene", "smell"] },
-  { key: "hallucin", words: ["see", "hear voice", "people in", "hallucin", "seeing things", "not there"] }, // typo-safe key handled below
+  { key: "hallucinations", words: ["see things", "hear voice", "people in", "hallucin", "seeing things", "not there"] },
   { key: "sleep", words: ["sleep", "night", "awake", "wake up", "bed", "tired"] },
   { key: "medication", words: ["pill", "medic", "medication", "won't take", "spit"] },
 ];
@@ -253,8 +253,7 @@ export function decodeFromText(text: string): DecoderResult {
   const lower = text.toLowerCase();
   for (const { key, words } of KEYWORDS) {
     if (words.some((w) => lower.includes(w))) {
-      const safeKey = (key === ("hallucin" as BehaviorKey) ? "hallucinations" : key) as BehaviorKey;
-      return RESPONSES[safeKey] ?? RESPONSES.general;
+      return RESPONSES[key] ?? RESPONSES.general;
     }
   }
   return RESPONSES.general;
