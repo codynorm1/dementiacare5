@@ -50,9 +50,12 @@ const Index = () => {
       <div className="mx-auto w-full max-w-2xl px-5 py-14 sm:py-24">
         {/* Header */}
         <header className="mb-12 text-center sm:mb-16">
-          <h1 className="font-display text-3xl font-semibold leading-[1.15] tracking-tight text-foreground sm:text-5xl">
-            What's happening right now?
+          <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-6xl">
+            Behavior Decoder
           </h1>
+          <p className="mt-4 text-lg text-muted-foreground sm:text-xl">
+            What's happening right now?
+          </p>
         </header>
 
         {/* Input */}
